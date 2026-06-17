@@ -1,0 +1,126 @@
+:host {
+  display: block;
+}
+
+.stats {
+  padding: 3rem 1rem;
+  position: relative;
+  background: #fff;
+  border-top: 3px solid #000;
+  border-bottom: 3px solid #000;
+}
+
+.container {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.manga-title-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
+  margin-bottom: 2rem;
+}
+
+.title-text {
+  font-family: 'Bangers', cursive;
+  font-size: 2rem;
+  letter-spacing: 5px;
+  color: #000;
+  text-shadow: 2px 2px 0 #ddd;
+}
+
+.sfx-left, .sfx-right {
+  font-family: 'Bangers', cursive;
+  font-size: 0.9rem;
+  color: #aaa;
+}
+
+.sfx-right {
+  transform: rotate(5deg);
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 3px;
+  background: #000;
+  border: 3px solid #000;
+}
+
+.stat-card {
+  background: #fff;
+  transition: all 0.3s;
+
+  &:hover {
+    background: #f9f9f9;
+    .stat-panel { transform: scale(1.02); }
+    .stat-sfx { opacity: 0.6; transform: rotate(-10deg); }
+  }
+}
+
+.stat-panel {
+  padding: 1.2rem 0.8rem;
+  text-align: center;
+  position: relative;
+  transition: transform 0.3s;
+}
+
+.stat-sfx {
+  position: absolute;
+  top: 4px;
+  right: 6px;
+  font-family: 'Bangers', cursive;
+  font-size: 0.6rem;
+  color: #000;
+  opacity: 0.1;
+  transition: all 0.3s;
+}
+
+.stat-icon {
+  font-size: 1.5rem;
+  margin-bottom: 0.4rem;
+}
+
+.stat-value {
+  font-family: 'Bangers', cursive;
+  font-size: 2.2rem;
+  color: #000;
+  letter-spacing: 2px;
+  line-height: 1;
+  text-shadow: 2px 2px 0 #eee;
+}
+
+.stat-label {
+  font-family: 'Bangers', cursive;
+  font-size: 0.6rem;
+  color: #888;
+  letter-spacing: 2px;
+  margin-top: 0.2rem;
+}
+
+/* ── Tablet ── */
+@media (max-width: 768px) {
+  .stats { padding: 2.5rem 1rem; }
+  .title-text { font-size: 1.8rem; }
+  .stat-value { font-size: 1.8rem; }
+  .stat-panel { padding: 1rem 0.6rem; }
+}
+
+/* ── Mobile ── */
+@media (max-width: 480px) {
+  .stats { padding: 2rem 0.5rem; }
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+  .title-text { font-size: 1.4rem; letter-spacing: 3px; }
+  .sfx-left, .sfx-right { display: none; }
+  .stat-icon { font-size: 1.2rem; }
+  .stat-value { font-size: 1.5rem; }
+  .stat-label { font-size: 0.5rem; letter-spacing: 1px; }
+  .stat-panel { padding: 0.8rem 0.5rem; }
+}
+
+@media (max-width: 360px) {
+  .stats-grid { grid-template-columns: 1fr 1fr; gap: 2px; }
+  .stat-value { font-size: 1.3rem; }
+}

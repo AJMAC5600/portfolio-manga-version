@@ -1,0 +1,47 @@
+<section class="skills">
+  <div class="container">
+    <div class="manga-title-bar">
+      <span class="sfx-left">ドドド</span>
+      <span class="title-text">SKILLS</span>
+      <span class="sfx-right">ドドド</span>
+    </div>
+
+    <div class="skills-grid" *ngIf="!loading">
+      <div class="skill-card" *ngFor="let skill of skills; let i = index"
+           [style.animation-delay]="i * 0.1 + 's'">
+        <div class="skill-sfx">{{ ['ハッ', 'ドッ', 'バッ', 'ガッ', 'ゴッ'][i % 5] }}</div>
+        <div class="skill-icon">
+          {{ skill.icon }}
+        </div>
+        <div class="skill-info">
+          <div class="skill-header">
+            <span class="skill-name">{{ skill.name }}</span>
+            <span class="skill-level">{{ skill.level }}%</span>
+          </div>
+          <div class="skill-bar">
+            <div class="skill-fill"
+                 [style.width.%]="skill.level">
+            </div>
+            <div class="skill-markers">
+              <span class="marker" *ngFor="let m of [25,50,75,100]"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="loading-state" *ngIf="loading">
+      <div class="loading-spinner"></div>
+      <p>Scanning repositories...</p>
+    </div>
+
+    <div class="power-section" *ngIf="!loading && skills.length > 0">
+      <div class="speech-bubble bubble-power">
+        <span class="bubble-text">
+          <strong>POWER LEVEL:</strong> {{ skills.length }} Languages Detected!
+        </span>
+      </div>
+      <div class="section-sfx">ゴゴゴゴゴゴゴゴ</div>
+    </div>
+  </div>
+</section>

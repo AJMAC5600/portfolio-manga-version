@@ -1,0 +1,65 @@
+<section class="projects">
+  <div class="container">
+    <div class="manga-title-bar">
+      <span class="sfx-left">ドンドン</span>
+      <span class="title-text">PROJECTS</span>
+      <span class="sfx-right">ドンドン</span>
+    </div>
+
+    <div class="projects-grid" *ngIf="!loading">
+      <a [href]="repo.html_url" target="_blank" class="repo-card"
+         *ngFor="let repo of repos; let i = index"
+         [style.animation-delay]="i * 0.08 + 's'">
+        <div class="card-header">
+          <span class="card-num">{{ (i + 1).toString().padStart(2, '0') }}</span>
+          <span class="card-sfx">{{ ['ハッ！', 'ドッ！', 'バッ！', 'ガッ！', 'ゴッ！'][i % 5] }}</span>
+        </div>
+
+        <div class="card-body">
+          <div class="speech-bubble bubble-repo">
+            <span class="bubble-text">
+              <strong class="repo-name">{{ repo.name }}</strong>
+            </span>
+          </div>
+
+          <p class="repo-desc">
+            {{ repo.description || 'No description provided.' }}
+          </p>
+        </div>
+
+        <div class="card-footer">
+          <div class="repo-lang" *ngIf="repo.language">
+            <span class="lang-dot"></span>
+            {{ repo.language }}
+          </div>
+          <div class="repo-stats">
+            <span class="repo-stars" *ngIf="repo.stargazers_count > 0">
+              ★ {{ repo.stargazers_count }}
+            </span>
+            <span class="repo-forks" *ngIf="repo.forks_count > 0">
+              ⑂ {{ repo.forks_count }}
+            </span>
+          </div>
+          <span class="repo-date">
+            {{ repo.updated_at | date:'MMM d' }}
+          </span>
+        </div>
+
+        <div class="repo-topics" *ngIf="repo.topics && repo.topics.length > 0">
+          <span class="topic" *ngFor="let topic of repo.topics.slice(0, 3)">
+            {{ topic }}
+          </span>
+        </div>
+      </a>
+    </div>
+
+    <div class="loading-state" *ngIf="loading">
+      <div class="loading-spinner"></div>
+      <p>Loading repos...</p>
+    </div>
+
+    <div class="section-sfx" *ngIf="!loading && repos.length > 0">
+      - {{ repos.length }} REPOSITORIES FOUND -
+    </div>
+  </div>
+</section>

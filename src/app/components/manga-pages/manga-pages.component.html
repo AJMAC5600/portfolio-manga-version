@@ -1,0 +1,166 @@
+<section class="manga-section">
+  <div class="container">
+    <h2 class="section-title">Manga Pages</h2>
+
+    <!-- ═══ PAGE 1: Origin Story ═══ -->
+    <div class="manga-page">
+      <div class="page-number">PAGE 01</div>
+      <div class="page-title-bar">ORIGIN STORY</div>
+
+      <div class="panel-grid grid-3">
+        <div class="panel panel-large">
+          <div class="panel-frame">
+            <div class="manga-content">
+              <div class="speech-bubble bubble-large">
+                <span class="bubble-text">
+                  My name is<br>
+                  <strong class="name-drop">{{ user?.login || 'AJMAC5600' }}</strong>
+                </span>
+              </div>
+            </div>
+            <div class="speed-lines speed-lines-right"></div>
+          </div>
+        </div>
+
+        <div class="panel panel-tall">
+          <div class="panel-frame">
+            <div class="manga-content center-content">
+              <div class="sfx-text sfx-large">ドドド</div>
+              <div class="sfx-sub">A developer awakens...</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-frame">
+            <div class="manga-content">
+              <div class="speech-bubble bubble-thought">
+                <span class="bubble-text">
+                  "I write code... and watch anime."
+                </span>
+              </div>
+              <div class="halftone-overlay"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ PAGE 2: The Mission ═══ -->
+    <div class="manga-page">
+      <div class="page-number">PAGE 02</div>
+      <div class="page-title-bar">THE MISSION</div>
+
+      <div class="panel-grid grid-2">
+        <div class="panel panel-wide">
+          <div class="panel-frame">
+            <div class="manga-content">
+              <div class="speech-bubble bubble-shout">
+                <span class="bubble-text">
+                  "I WILL BUILD AMAZING THINGS!"
+                </span>
+              </div>
+              <div class="sfx-text sfx-medium">ゴゴゴ</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-frame">
+            <div class="manga-content center-content">
+              <div class="stat-bubble">
+                <div class="stat-big">{{ user?.public_repos || '??' }}</div>
+                <div class="stat-desc">REPOSITORIES</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-frame">
+            <div class="manga-content center-content">
+              <div class="stat-bubble">
+                <div class="stat-big">{{ user?.followers || '??' }}</div>
+                <div class="stat-desc">FOLLOWERS</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel panel-wide">
+          <div class="panel-frame dark-panel">
+            <div class="manga-content">
+              <div class="speech-bubble bubble-narration">
+                <span class="bubble-text">
+                  Every great project starts with a single commit...
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ PAGE 3: Arsenal ═══ -->
+    <div class="manga-page">
+      <div class="page-number">PAGE 03</div>
+      <div class="page-title-bar">MY ARSENAL</div>
+
+      <div class="panel-grid grid-4">
+        <div class="panel panel-hero">
+          <div class="panel-frame">
+            <div class="manga-content center-content">
+              <div class="sfx-text sfx-huge">ドンドン</div>
+              <div class="speech-bubble bubble-small">
+                <span class="bubble-text">My weapons of choice:</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel" *ngFor="let repo of topRepos; let i = index">
+          <div class="panel-frame">
+            <div class="manga-content">
+              <div class="repo-sfx">{{ ['ハッ！', 'ドッ！', 'バッ！'][i] }}</div>
+              <div class="speech-bubble bubble-repo">
+                <span class="bubble-text">
+                  <strong>{{ repo.name }}</strong><br>
+                  <small>{{ repo.language || 'Unknown' }}</small>
+                </span>
+              </div>
+              <div class="repo-star" *ngIf="repo.stargazers_count > 0">
+                ★ {{ repo.stargazers_count }}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ PAGE 4: Finale ═══ -->
+    <div class="manga-page">
+      <div class="page-number">PAGE 04</div>
+      <div class="page-title-bar">TO BE CONTINUED...</div>
+
+      <div class="panel-grid grid-1">
+        <div class="panel panel-full">
+          <div class="panel-frame">
+            <div class="manga-content center-content finale-content">
+              <div class="speech-bubble bubble-final">
+                <span class="bubble-text">
+                  "This is not the end...<br>
+                  it's just the beginning of<br>
+                  <strong>THE NEXT CHAPTER</strong>"
+                </span>
+              </div>
+              <div class="sfx-bg">ゴゴゴゴゴゴゴ</div>
+            </div>
+            <div class="speed-lines speed-lines-full"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tcb-mark">- TO BE CONTINUED -</div>
+    </div>
+  </div>
+</section>

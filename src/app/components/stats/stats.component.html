@@ -1,0 +1,47 @@
+<section class="stats" *ngIf="user">
+  <div class="container">
+    <div class="manga-title-bar">
+      <span class="sfx-left">バッ</span>
+      <span class="title-text">STATS</span>
+      <span class="sfx-right">バッ</span>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-panel">
+          <div class="stat-sfx">ドッ</div>
+          <div class="stat-icon">&#x1F4E6;</div>
+          <div class="stat-value">{{ user.public_repos }}</div>
+          <div class="stat-label">REPOS</div>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-panel">
+          <div class="stat-sfx">ハッ</div>
+          <div class="stat-icon">&#x1F465;</div>
+          <div class="stat-value">{{ user.followers }}</div>
+          <div class="stat-label">FOLLOWERS</div>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-panel">
+          <div class="stat-sfx">ガッ</div>
+          <div class="stat-icon">&#x1F91D;</div>
+          <div class="stat-value">{{ user.following }}</div>
+          <div class="stat-label">FOLLOWING</div>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-panel">
+          <div class="stat-sfx">ゴッ</div>
+          <div class="stat-icon">&#x1F525;</div>
+          <div class="stat-value">{{ getYearsActive() }}</div>
+          <div class="stat-label">YEARS ACTIVE</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,286 @@
+:host {
+  display: block;
+}
+
+.manga-section {
+  padding: 3rem 1rem;
+  background: #fff;
+  border-top: 3px solid #000;
+}
+
+.container {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.manga-page {
+  margin-bottom: 3rem;
+  padding: 1.5rem;
+  border: 3px solid #000;
+  background: #fff;
+  position: relative;
+  box-shadow: 6px 6px 0 #000;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: #000;
+  }
+}
+
+.page-number {
+  position: absolute;
+  top: -10px;
+  right: 15px;
+  font-family: 'Bangers', cursive;
+  font-size: 0.6rem;
+  letter-spacing: 2px;
+  color: #aaa;
+  background: #fff;
+  padding: 1px 6px;
+  border: 1px solid #ddd;
+}
+
+.page-title-bar {
+  font-family: 'Bangers', cursive;
+  font-size: 1rem;
+  letter-spacing: 5px;
+  text-align: center;
+  color: #fff;
+  background: #000;
+  padding: 0.3rem 0.8rem;
+  margin-bottom: 1rem;
+  text-transform: uppercase;
+}
+
+.panel-grid {
+  display: grid;
+  gap: 3px;
+  background: #000;
+  border: 2px solid #000;
+}
+
+.grid-1 { grid-template-columns: 1fr; }
+.grid-2 { grid-template-columns: 1fr 1fr; }
+.grid-3 { grid-template-columns: 1.5fr 1fr 1fr; }
+.grid-4 { grid-template-columns: 1fr 1fr 1fr; }
+
+.panel {
+  background: #fff;
+  overflow: hidden;
+  min-height: 150px;
+}
+
+.panel-large { grid-row: 1 / 2; }
+.panel-tall { grid-row: 1 / 2; }
+.panel-wide { grid-column: span 2; }
+.panel-hero { grid-column: span 1; }
+.panel-full { min-height: 250px; }
+
+.panel-frame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: inherit;
+}
+
+.dark-panel {
+  background: #111;
+
+  .speech-bubble { background: #fff; color: #000; }
+  .bubble-text { color: #000; }
+}
+
+.manga-content {
+  padding: 1.2rem;
+  position: relative;
+  min-height: inherit;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.center-content {
+  align-items: center;
+  text-align: center;
+}
+
+/* Speech Bubbles */
+.speech-bubble {
+  background: #fff;
+  border: 2px solid #000;
+  border-radius: 18px;
+  padding: 0.8rem 1.2rem;
+  position: relative;
+  max-width: 90%;
+  z-index: 2;
+
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: -12px;
+    left: 25px;
+    border-left: 12px solid transparent;
+    border-right: 0px solid transparent;
+    border-top: 12px solid #000;
+  }
+
+  &::before {
+    content: '';
+    position: absolute;
+    bottom: -9px;
+    left: 27px;
+    border-left: 9px solid transparent;
+    border-right: 0px solid transparent;
+    border-top: 9px solid #fff;
+    z-index: 1;
+  }
+}
+
+.bubble-large { border-radius: 25px; padding: 1.2rem 1.5rem; }
+
+.bubble-thought {
+  border-radius: 50%;
+  padding: 1.2rem;
+  text-align: center;
+  &::after, &::before { display: none; }
+}
+
+.bubble-thought::after {
+  display: block !important;
+  content: '';
+  position: absolute;
+  bottom: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 8px;
+  height: 8px;
+  background: #000;
+  border-radius: 50%;
+  box-shadow: -6px 6px 0 0 #000, -10px 10px 0 0 #000;
+}
+
+.bubble-shout {
+  border-width: 3px;
+  border-radius: 0;
+  transform: rotate(-2deg);
+  &::after { border-top-color: #000; border-left-width: 16px; }
+  &::before { border-top-color: #fff; border-left-width: 13px; }
+}
+
+.bubble-narration {
+  border-radius: 0;
+  border-style: dashed;
+  font-style: italic;
+  &::after, &::before { display: none; }
+}
+
+.bubble-small { padding: 0.5rem 0.8rem; border-radius: 12px; max-width: 80%; font-size: 0.8rem; }
+
+.bubble-repo {
+  border-radius: 8px;
+  padding: 0.6rem 0.8rem;
+  max-width: 100%;
+  font-size: 0.85rem;
+  &::after, &::before { display: none; }
+}
+
+.bubble-final {
+  border-radius: 25px;
+  padding: 1.5rem 2rem;
+  border-width: 3px;
+  font-size: 1rem;
+  z-index: 3;
+  &::after { display: none; }
+}
+
+.bubble-text {
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: #000;
+}
+
+.name-drop {
+  font-family: 'Bangers', cursive;
+  font-size: 1.5rem;
+  letter-spacing: 2px;
+  display: block;
+  margin-top: 0.2rem;
+}
+
+/* Sound Effects */
+.sfx-text {
+  font-family: 'Bangers', cursive;
+  color: #000;
+  letter-spacing: 6px;
+  position: relative;
+  z-index: 1;
+}
+
+.sfx-large { font-size: 2.8rem; transform: rotate(-5deg); text-shadow: 2px 2px 0 #ddd; }
+.sfx-medium { font-size: 1.5rem; transform: rotate(3deg); position: absolute; bottom: 10px; right: 10px; opacity: 0.3; }
+.sfx-huge { font-size: 3rem; transform: rotate(-8deg); text-shadow: 3px 3px 0 #ccc; animation: shake 0.5s ease-in-out infinite alternate; }
+.sfx-sub { font-family: 'Permanent Marker', cursive; font-size: 0.8rem; color: #555; margin-top: 0.4rem; }
+.sfx-bg { position: absolute; font-family: 'Bangers', cursive; font-size: 2rem; color: rgba(0, 0, 0, 0.05); letter-spacing: 8px; white-space: nowrap; z-index: 0; }
+.repo-sfx { font-family: 'Bangers', cursive; font-size: 1.5rem; position: absolute; top: 8px; right: 8px; color: #000; opacity: 0.2; }
+
+/* Speed Lines */
+.speed-lines { position: absolute; inset: 0; pointer-events: none; z-index: 0; }
+.speed-lines-right { background: repeating-linear-gradient(-30deg, transparent, transparent 8px, rgba(0,0,0,0.04) 8px, rgba(0,0,0,0.04) 9px); }
+.speed-lines-full { background: repeating-linear-gradient(0deg, transparent, transparent 4px, rgba(0,0,0,0.03) 4px, rgba(0,0,0,0.03) 5px); }
+
+.halftone-overlay {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle, #000 0.5px, transparent 0.5px);
+  background-size: 6px 6px;
+  opacity: 0.04;
+  pointer-events: none;
+}
+
+.stat-bubble { text-align: center; }
+.stat-big { font-family: 'Bangers', cursive; font-size: 2.8rem; color: #000; letter-spacing: 2px; line-height: 1; text-shadow: 2px 2px 0 #ddd; }
+.stat-desc { font-family: 'Bangers', cursive; font-size: 0.7rem; letter-spacing: 3px; color: #888; margin-top: 0.2rem; }
+.repo-star { font-size: 0.75rem; font-weight: 700; color: #000; margin-top: 0.4rem; }
+.finale-content { position: relative; z-index: 2; }
+.tcb-mark { text-align: center; font-family: 'Bangers', cursive; font-size: 0.85rem; letter-spacing: 5px; color: #aaa; margin-top: 1rem; padding-top: 0.8rem; border-top: 1px solid #ddd; }
+
+@keyframes shake {
+  from { transform: rotate(-8deg) translateX(-2px); }
+  to { transform: rotate(-6deg) translateX(2px); }
+}
+
+/* ── Tablet ── */
+@media (max-width: 768px) {
+  .manga-page { padding: 1rem; box-shadow: 4px 4px 0 #000; margin-bottom: 2rem; }
+  .grid-3, .grid-4 { grid-template-columns: 1fr; }
+  .grid-2 { grid-template-columns: 1fr; }
+  .panel-wide { grid-column: span 1; }
+  .sfx-large { font-size: 2rem; }
+  .sfx-huge { font-size: 2rem; }
+  .bubble-final { padding: 1rem; font-size: 0.9rem; }
+  .name-drop { font-size: 1.2rem; }
+  .stat-big { font-size: 2.2rem; }
+}
+
+/* ── Mobile ── */
+@media (max-width: 480px) {
+  .manga-section { padding: 2rem 0.5rem; }
+  .manga-page { padding: 0.8rem; box-shadow: 3px 3px 0 #000; margin-bottom: 1.5rem; }
+  .page-title-bar { font-size: 0.8rem; letter-spacing: 3px; padding: 0.25rem 0.6rem; }
+  .panel { min-height: 120px; }
+  .manga-content { padding: 0.8rem; }
+  .speech-bubble { padding: 0.5rem 0.8rem; border-radius: 12px; }
+  .bubble-text { font-size: 0.75rem; }
+  .name-drop { font-size: 1rem; }
+  .sfx-large { font-size: 1.6rem; }
+  .sfx-huge { font-size: 1.6rem; }
+  .sfx-bg { font-size: 1.2rem; }
+  .stat-big { font-size: 1.8rem; }
+  .panel-full { min-height: 200px; }
+}

@@ -1,0 +1,75 @@
+<section class="hero">
+  <div class="hero-bg">
+    <div class="speed-lines"></div>
+    <div class="halftone-dots"></div>
+  </div>
+
+  <!-- Manga title page layout -->
+  <div class="manga-title-frame">
+    <div class="title-border">
+
+      <!-- Top SFX -->
+      <div class="top-sfx">ドドドドドドド</div>
+
+      <div class="hero-content">
+        <!-- Avatar as manga character panel -->
+        <div class="avatar-container" *ngIf="user">
+          <div class="panel-frame hero-panel">
+            <div class="panel-border">
+              <img [src]="user.avatar_url" [alt]="user.login" class="avatar" />
+            </div>
+            <div class="panel-label">THE HERO</div>
+          </div>
+        </div>
+
+        <!-- Title area -->
+        <div class="hero-text">
+          <div class="speech-bubble hero-bubble">
+            <span class="bubble-text">"Who are you?"</span>
+          </div>
+
+          <h1 class="hero-name">
+            <span class="sfx-accent">ハッ！</span>
+            <span class="line-1">I'm</span>
+            <span class="line-2">{{ user?.login || 'AJMAC5600' }}</span>
+          </h1>
+
+          <div class="speech-bubble bubble-narration">
+            <span class="bubble-text" *ngIf="user?.bio">{{ user?.bio }}</span>
+            <span class="bubble-text" *ngIf="!user?.bio">Developer | Creator | Anime Enthusiast</span>
+          </div>
+
+          <div class="hero-cta">
+            <a href="#projects" class="btn btn-primary">
+              <span class="btn-sfx">ドッ！</span> View Projects
+            </a>
+            <a href="#about" class="btn btn-secondary">About Me</a>
+          </div>
+
+          <div class="hero-stats-mini" *ngIf="user">
+            <div class="stat-chip">
+              <span class="stat-num">{{ user.public_repos }}</span>
+              <span class="stat-label">Repos</span>
+            </div>
+            <div class="stat-chip">
+              <span class="stat-num">{{ user.followers }}</span>
+              <span class="stat-label">Followers</span>
+            </div>
+            <div class="stat-chip">
+              <span class="stat-num">{{ user.following }}</span>
+              <span class="stat-label">Following</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom SFX -->
+      <div class="bottom-sfx">ゴゴゴゴゴゴゴ</div>
+    </div>
+  </div>
+
+  <div class="scroll-indicator">
+    <span>SCROLL</span>
+    <div class="scroll-arrow"></div>
+  </div>
+</section>

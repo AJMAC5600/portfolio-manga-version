@@ -1,0 +1,81 @@
+<section class="about">
+  <div class="container">
+    <div class="manga-title-bar">
+      <span class="sfx-left">ドッ</span>
+      <span class="title-text">ABOUT ME</span>
+      <span class="sfx-right">ハッ</span>
+    </div>
+
+    <div class="panel-grid">
+      <!-- Panel 1: Identity -->
+      <div class="panel panel-identity">
+        <div class="panel-inner">
+          <div class="panel-header">
+            <span class="panel-num">01</span>
+            <span class="panel-label">IDENTITY</span>
+          </div>
+          <div class="panel-content">
+            <h3 class="identity-name">{{ user?.name || user?.login || 'AJMAC5600' }}</h3>
+            <div class="info-lines">
+              <div class="info-line" *ngIf="user?.location">
+                <span class="info-icon">&#x1F4CD;</span>
+                <span class="info-text">{{ user?.location }}</span>
+              </div>
+              <div class="info-line" *ngIf="user?.company">
+                <span class="info-icon">&#x1F3E2;</span>
+                <span class="info-text">{{ user?.company }}</span>
+              </div>
+              <div class="info-line">
+                <span class="info-icon">&#x1F4C5;</span>
+                <span class="info-text">Joined {{ user?.created_at | date:'MMMM yyyy' }}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Panel 2: Bio -->
+      <div class="panel panel-bio">
+        <div class="panel-inner">
+          <div class="panel-header">
+            <span class="panel-num">02</span>
+            <span class="panel-label">BIO</span>
+          </div>
+          <div class="panel-content">
+            <div class="speech-bubble">
+              <span class="bubble-text" *ngIf="user?.bio">{{ user?.bio }}</span>
+              <span class="bubble-text" *ngIf="!user?.bio">
+                A passionate developer who loves building things and exploring the world of code.
+                When not coding, probably watching anime or reading manga.
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Panel 3: Links -->
+      <div class="panel panel-links">
+        <div class="panel-inner">
+          <div class="panel-header">
+            <span class="panel-num">03</span>
+            <span class="panel-label">LINKS</span>
+          </div>
+          <div class="panel-content">
+            <a [href]="user.html_url" target="_blank" class="link-row" *ngIf="user">
+              <span class="link-icon">&#x26A1;</span>
+              <span class="link-text">GitHub Profile</span>
+              <span class="link-arrow">&rarr;</span>
+            </a>
+            <a [href]="user?.blog" target="_blank" class="link-row" *ngIf="user?.blog">
+              <span class="link-icon">&#x1F310;</span>
+              <span class="link-text">Website / Blog</span>
+              <span class="link-arrow">&rarr;</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-sfx">ゴゴゴゴゴゴゴゴゴゴゴゴゴゴゴ</div>
+  </div>
+</section>

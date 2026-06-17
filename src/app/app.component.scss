@@ -1,0 +1,111 @@
+:host {
+  display: block;
+  min-height: 100vh;
+}
+
+.nav-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.8rem 2rem;
+  background: #fff;
+  border-bottom: 3px solid #000;
+  box-shadow: 0 4px 0 #000;
+}
+
+.nav-brand {
+  font-family: 'Bangers', cursive;
+  font-size: 1.6rem;
+  letter-spacing: 4px;
+  color: #111;
+}
+
+.nav-links {
+  display: flex;
+  gap: 1.5rem;
+
+  a {
+    font-family: 'Noto Sans JP', sans-serif;
+    font-weight: 700;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: #555;
+    transition: all 0.3s;
+    position: relative;
+    text-decoration: none;
+
+    &::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 3px;
+      background: #000;
+      transition: width 0.3s;
+    }
+
+    &:hover {
+      color: #000;
+      text-decoration: none;
+
+      &::after {
+        width: 100%;
+      }
+    }
+  }
+}
+
+main {
+  padding-top: 55px;
+}
+
+@media (max-width: 768px) {
+  .nav-bar {
+    padding: 0.6rem 1rem;
+    box-shadow: 0 2px 0 #000;
+  }
+
+  .nav-brand {
+    font-size: 1.3rem;
+    letter-spacing: 2px;
+  }
+
+  .nav-links {
+    gap: 0.6rem;
+
+    a {
+      font-size: 0.6rem;
+      letter-spacing: 1px;
+    }
+  }
+
+  main {
+    padding-top: 48px;
+  }
+}
+
+@media (max-width: 480px) {
+  .nav-bar {
+    padding: 0.5rem 0.8rem;
+  }
+
+  .nav-brand {
+    font-size: 1.1rem;
+  }
+
+  .nav-links {
+    gap: 0.4rem;
+
+    a {
+      font-size: 0.55rem;
+      letter-spacing: 0.5px;
+    }
+  }
+}
